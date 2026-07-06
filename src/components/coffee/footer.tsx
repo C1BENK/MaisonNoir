@@ -29,15 +29,15 @@ export function Footer() {
             transition={{ duration: 0.8 }}
           >
             <div className="text-[10px] tracking-luxe text-[#d4a574] font-sans mb-4">
-              THE INNER CIRCLE
+              LINGKAR DALAM
             </div>
             <h3 className="font-serif text-3xl lg:text-5xl text-cream-gradient leading-tight">
-              Join the list.
+              Gabung daftar.
               <br />
-              <em className="text-gold-gradient not-italic font-light">Taste the difference.</em>
+              <em className="text-gold-gradient not-italic font-light">Rasakan bedanya.</em>
             </h3>
             <p className="mt-4 text-[#e8d5b7]/65 font-sans leading-relaxed max-w-md">
-              Limited microlots, brew guides, and members-only releases. Delivered to your inbox once a month. No spam, ever.
+              Microlot terbatas, panduan seduh, dan rilis khusus anggota. Dikirim ke inbox Anda sebulan sekali. Tanpa spam, selamanya.
             </p>
           </motion.div>
 
@@ -53,7 +53,7 @@ export function Footer() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
+                  placeholder="email@kamu.com"
                   className="flex-1 bg-transparent px-4 py-3 text-[#f5ebe0] placeholder:text-[#e8d5b7]/40 outline-none font-sans text-sm"
                   required
                 />
@@ -63,17 +63,17 @@ export function Footer() {
                 >
                   {subscribed ? (
                     <>
-                      <Check className="w-4 h-4" /> SUBSCRIBED
+                      <Check className="w-4 h-4" /> BERLANGGANAN
                     </>
                   ) : (
                     <>
-                      SUBSCRIBE <ArrowRight className="w-4 h-4" />
+                      LANGGANAN <ArrowRight className="w-4 h-4" />
                     </>
                   )}
                 </button>
               </div>
               <p className="mt-3 text-[10px] tracking-wide-2 text-[#e8d5b7]/40 font-sans">
-                BY SUBSCRIBING YOU AGREE TO OUR PRIVACY POLICY
+                DENGAN BERLANGGANAN KAMU SETUJU DENGAN KEBIJAKAN PRIVASI KAMI
               </p>
             </form>
           </motion.div>
@@ -113,12 +113,12 @@ export function Footer() {
                   MAISON NOIR
                 </div>
                 <div className="text-[9px] tracking-luxe text-[#d4a574]/70 mt-1 font-sans">
-                  ARTISAN ROASTERS · EST 2014
+                  ROASTER ARTISAN · SEJAK 2014
                 </div>
               </div>
             </div>
             <p className="text-sm text-[#e8d5b7]/60 leading-relaxed font-sans max-w-md">
-              Single-origin coffee, slow-roasted in small batches. Sourced direct from family farms. Roasted with patience. Served with intention.
+              Kopi single-origin, disangrai perlahan dalam batch kecil. Berasal langsung dari kebun keluarga. Disangrai dengan kesabaran. Disajikan dengan niat.
             </p>
 
             {/* Social */}
@@ -138,9 +138,9 @@ export function Footer() {
           {/* Links */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div>
-              <h4 className="text-[10px] tracking-luxe text-[#d4a574] mb-4 font-sans">SHOP</h4>
+              <h4 className="text-[10px] tracking-luxe text-[#d4a574] mb-4 font-sans">BELANJA</h4>
               <ul className="space-y-3">
-                {['Single Origin', 'Blends', 'Subscription', 'Equipment', 'Gift Cards'].map((l) => (
+                {['Single Origin', 'Blends', 'Langganan', 'Peralatan', 'Kartu Hadiah'].map((l) => (
                   <li key={l}>
                     <a href="#" className="text-sm text-[#e8d5b7]/65 hover:text-[#f4d4a3] transition-colors font-sans">
                       {l}
@@ -150,9 +150,9 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="text-[10px] tracking-luxe text-[#d4a574] mb-4 font-sans">LEARN</h4>
+              <h4 className="text-[10px] tracking-luxe text-[#d4a574] mb-4 font-sans">PELAJARI</h4>
               <ul className="space-y-3">
-                {['Brew Guides', 'Roast Journal', 'Origin Trips', 'Cupping Notes', 'The Journal'].map((l) => (
+                {['Panduan Seduh', 'Jurnal Sangrai', 'Perjalanan Asal', 'Catatan Cupping', 'Jurnal'].map((l) => (
                   <li key={l}>
                     <a href="#" className="text-sm text-[#e8d5b7]/65 hover:text-[#f4d4a3] transition-colors font-sans">
                       {l}
@@ -162,9 +162,9 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="text-[10px] tracking-luxe text-[#d4a574] mb-4 font-sans">COMPANY</h4>
+              <h4 className="text-[10px] tracking-luxe text-[#d4a574] mb-4 font-sans">PERUSAHAAN</h4>
               <ul className="space-y-3">
-                {['Our Story', 'Sustainability', 'Wholesale', 'Careers', 'Contact'].map((l) => (
+                {['Cerita Kami', 'Keberlanjutan', 'Grosir', 'Karier', 'Kontak'].map((l) => (
                   <li key={l}>
                     <a href="#" className="text-sm text-[#e8d5b7]/65 hover:text-[#f4d4a3] transition-colors font-sans">
                       {l}
@@ -179,10 +179,10 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-[#d4a574]/10 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-[10px] tracking-wide-2 text-[#e8d5b7]/40 font-sans">
-            © 2026 MAISON NOIR COFFEE ROASTERS PTY LTD · ALL RIGHTS RESERVED
+            © 2026 MAISON NOIR COFFEE ROASTERS PTY LTD · HAK CIPTA DILINDUNGI
           </p>
           <div className="flex gap-6">
-            {['Privacy', 'Terms', 'Cookies'].map((l) => (
+            {['Privasi', 'Syarat', 'Cookie'].map((l) => (
               <a key={l} href="#" className="text-[10px] tracking-wide-2 text-[#e8d5b7]/40 hover:text-[#d4a574] transition-colors font-sans">
                 {l.toUpperCase()}
               </a>

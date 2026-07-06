@@ -4,6 +4,7 @@ import { FeaturedCoffees } from '@/components/coffee/featured-coffees'
 import { BrewProcess } from '@/components/coffee/brew-process'
 import { Menu } from '@/components/coffee/menu'
 import { RoastLevels } from '@/components/coffee/roast-levels'
+import { CoffeeQuotes } from '@/components/coffee/quotes'
 import { Story } from '@/components/coffee/story'
 import { Testimonials } from '@/components/coffee/testimonials'
 import { Visit } from '@/components/coffee/visit'
@@ -18,6 +19,7 @@ export default function Home() {
       <BrewProcess />
       <Menu />
       <RoastLevels />
+      <CoffeeQuotes />
       <Story />
       <Testimonials />
       <Visit />

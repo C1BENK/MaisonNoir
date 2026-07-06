@@ -6,12 +6,13 @@ import { Menu, X, ShoppingBag } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const navLinks = [
-  { label: 'Coffees', href: '#coffees' },
-  { label: 'Brewing', href: '#brewing' },
+  { label: 'Kopi', href: '#coffees' },
+  { label: 'Penyeduhan', href: '#brewing' },
   { label: 'Menu', href: '#menu' },
-  { label: 'Roast Levels', href: '#roast' },
-  { label: 'Story', href: '#story' },
-  { label: 'Visit', href: '#visit' },
+  { label: 'Tingkat Sangrai', href: '#roast' },
+  { label: 'Kutipan', href: '#quotes' },
+  { label: 'Cerita', href: '#story' },
+  { label: 'Kunjungi', href: '#visit' },
 ]
 
 export function Header() {
@@ -64,7 +65,7 @@ export function Header() {
               MAISON NOIR
             </div>
             <div className="text-[9px] tracking-luxe text-[#d4a574]/70 mt-1 font-sans">
-              ARTISAN ROASTERS · EST 2014
+              ROASTER ARTISAN · SEJAK 2014
             </div>
           </div>
         </a>
@@ -87,13 +88,13 @@ export function Header() {
         <div className="flex items-center gap-4">
           <button className="hidden sm:flex items-center gap-2 px-5 py-2.5 text-xs tracking-wide-2 text-[#14090a] bg-gradient-to-r from-[#f4d4a3] to-[#d4a574] hover:from-[#f4d4a3] hover:to-[#f4d4a3] rounded-full btn-premium font-sans font-medium">
             <ShoppingBag className="w-3.5 h-3.5" />
-            ORDER NOW
+            PESAN SEKARANG
           </button>
 
           <button
             className="lg:hidden p-2 text-[#f5ebe0]"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label="Buka menu"
           >
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -122,7 +123,7 @@ export function Header() {
                 </a>
               ))}
               <button className="mt-2 px-5 py-3 text-xs tracking-wide-2 text-[#14090a] bg-gradient-to-r from-[#f4d4a3] to-[#d4a574] rounded-full font-sans font-medium">
-                ORDER NOW
+                PESAN SEKARANG
               </button>
             </nav>
           </motion.div>

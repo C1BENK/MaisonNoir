@@ -18,13 +18,13 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "MAISON NOIR — Artisan Coffee Roasters",
-  description: "Single-origin coffee, slow-roasted in small batches. Experience the ritual of perfectly crafted coffee, from bean to cup.",
-  keywords: ["specialty coffee", "artisan roasters", "single origin", "coffee subscription", "MAISON NOIR"],
+  title: "MAISON NOIR — Roaster Kopi Artisan",
+  description: "Kopi single-origin, disangrai perlahan dalam batch kecil. Rasakan ritual kopi yang diracik sempurna, dari biji hingga cangkir.",
+  keywords: ["kopi spesialti", "roaster artisan", "single origin", "langganan kopi", "MAISON NOIR"],
   authors: [{ name: "MAISON NOIR" }],
   openGraph: {
-    title: "MAISON NOIR — Artisan Coffee Roasters",
-    description: "Single-origin coffee, slow-roasted in small batches.",
+    title: "MAISON NOIR — Roaster Kopi Artisan",
+    description: "Kopi single-origin, disangrai perlahan dalam batch kecil.",
     type: "website",
   },
 };
@@ -35,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <body
         className={`${inter.variable} ${playfair.variable} antialiased bg-background text-foreground`}
       >

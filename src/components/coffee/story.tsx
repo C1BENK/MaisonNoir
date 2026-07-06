@@ -7,27 +7,27 @@ import { Leaf, Mountain, Flame, Heart } from 'lucide-react'
 const pillars = [
   {
     icon: Leaf,
-    title: 'Ethically Sourced',
+    title: 'Berasal secara Etis',
     description:
-      'We pay 2.4x the commodity price directly to farming families. Long-term contracts mean stability for them, consistency for us.',
+      'Kami membayar 2,4x harga komoditas langsung ke keluarga petani. Kontrak jangka panjang berarti stabilitas bagi mereka, konsistensi bagi kami.',
   },
   {
     icon: Mountain,
-    title: 'High Altitude',
+    title: 'Dataran Tinggi',
     description:
-      'All our beans grow above 1,400m. Slow maturation at altitude produces denser beans with more complex flavor compounds.',
+      'Semua biji kami tumbuh di atas 1.400m. Pematangan lambat di ketinggian menghasilkan biji lebih padat dengan senyawa rasa lebih kompleks.',
   },
   {
     icon: Flame,
-    title: 'Roasted To Order',
+    title: 'Disangrai Sesuai Pesanan',
     description:
-      'We roast in 12kg batches, three times a week. Your coffee ships within 48 hours of leaving the drum—never sitting on shelves.',
+      'Kami menyangrai dalam batch 12kg, tiga kali seminggu. Kopi Anda dikirim dalam 48 jam setelah keluar dari drum—tidak pernah mengendap di rak.',
   },
   {
     icon: Heart,
-    title: 'Small Batches',
+    title: 'Batch Kecil',
     description:
-      'Each lot is cupped and scored by our Q-graders. Only beans scoring 86+ make it into our bags. The rest go to compost.',
+      'Setiap lot dicupping dan dinilai oleh Q-grader kami. Hanya biji dengan skor 86+ yang masuk ke kantong kami. Sisanya menjadi kompos.',
   },
 ]
 
@@ -59,19 +59,19 @@ export function Story() {
         >
           <div className="lg:col-span-7">
             <div className="inline-block text-[10px] tracking-luxe text-[#d4a574] font-sans mb-5 px-3 py-1.5 border border-[#d4a574]/30 rounded-full">
-              OUR PHILOSOPHY
+              FILOSOFI KAMI
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-cream-gradient leading-[1.05]">
-              Coffee is not a
+              Kopi bukan
               <br />
-              <em className="text-gold-gradient not-italic font-light">commodity.</em>
+              <em className="text-gold-gradient not-italic font-light">komoditas.</em>
               <br />
-              It is a relationship.
+              Ia adalah relasi.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-[#e8d5b7]/75 leading-relaxed font-sans">
-              For twelve years, we have built direct-trade partnerships with 38 family farms across nine countries. We know their harvest schedules, their children's names, and the precise week their cherries reach peak ripeness. This intimacy is the only way to source extraordinary coffee—consistently, ethically, and at a price that lets them thrive.
+              Selama dua belas tahun, kami membangun kemitraan direct-trade dengan 38 kebun keluarga di sembilan negara. Kami mengenal jadwal panen mereka, nama anak-anak mereka, dan minggu pasti saat ceri mereka mencapai kematangan puncak. Kedekatan ini adalah satu-satunya cara untuk mendapatkan kopi luar biasa—secara konsisten, etis, dan dengan harga yang memungkinkan mereka berkembang.
             </p>
           </div>
         </motion.div>
@@ -140,13 +140,13 @@ export function Story() {
             className="relative h-full flex flex-col items-center justify-center text-center p-8"
           >
             <div className="text-[10px] tracking-luxe text-[#d4a574] font-sans mb-4">
-              THE ORIGIN STORY
+              KISAH ASAL
             </div>
             <p className="font-serif text-2xl lg:text-4xl text-cream-gradient italic max-w-2xl leading-relaxed">
-              "From the volcanic slopes of Antigua to the cup in your hand—every sip carries the labor of forty hands."
+              "Dari lereng vulkanik Antigua hingga cangkir di tangan Anda—setiap tegukan membawa jerih payah empat puluh tangan."
             </p>
             <div className="mt-6 text-xs tracking-wide-2 text-[#e8d5b7]/60 font-sans">
-              — ALESSANDRO MORETTI, FOUNDER & MASTER ROASTER
+              — ALESSANDRO MORETTI, PENDIRI & MASTER ROASTER
             </div>
           </motion.div>
 

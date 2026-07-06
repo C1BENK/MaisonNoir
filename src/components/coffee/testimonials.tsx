@@ -6,25 +6,25 @@ import { Star, Quote } from 'lucide-react'
 const testimonials = [
   {
     name: 'Elena Vasquez',
-    role: 'Food Critic, The Plate',
+    role: 'Kritikus Kuliner, The Plate',
     quote:
-      'The Yirgacheffe from Maison Noir is the most articulate expression of Ethiopian terroir I have tasted outside of Addis. Their roaster has an uncanny instinct for the exact moment to drop the beans.',
+      'Yirgacheffe dari Maison Noir adalah ekspresi terroir Etiopia yang paling jelas pernah saya coba di luar Addis. Roaster mereka punya insting luar biasa untuk momen tepat menjatuhkan biji dari drum.',
     rating: 5,
     initials: 'EV',
   },
   {
     name: 'Marcus Chen',
-    role: 'Barista Champion, 2024',
+    role: 'Juara Barista, 2024',
     quote:
-      'I serve their Antigua Volcán at my café. Customers ask about it daily. The consistency lot-to-lot is unmatched—every bag pulls the same beautiful shot.',
+      'Saya menyajikan Antigua Volcán di kafe saya. Pelanggan bertanya tentangnya setiap hari. Konsistensi antar lot tak tertandingi—setiap kantong menghasilkan shot yang sama indahnya.',
     rating: 5,
     initials: 'MC',
   },
   {
     name: 'Sophia Laurent',
-    role: 'Subscriber since 2019',
+    role: 'Pelanggan sejak 2019',
     quote:
-      'Five years of deliveries, never a disappointment. The packaging alone is a ritual—opening it feels like unwrapping a love letter to coffee. The beans inside never fail to deliver.',
+      'Lima tahun pengiriman, tak pernah kecewa. Kemasannya saja sudah sebuah ritual—membukanya terasa seperti membuka surat cinta untuk kopi. Isinya tak pernah mengecewakan.',
     rating: 5,
     initials: 'SL',
   },
@@ -38,12 +38,12 @@ export function Testimonials() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="inline-block text-[10px] tracking-luxe text-[#d4a574] font-sans mb-5 px-3 py-1.5 border border-[#d4a574]/30 rounded-full">
-            VOICES
+            SUARA MEREKA
           </div>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-gradient leading-tight">
-            What Connoisseurs
+            Apa Kata
             <br />
-            <em className="text-gold-gradient not-italic font-light">Are Saying</em>
+            <em className="text-gold-gradient not-italic font-light">Para Konaisur</em>
           </h2>
         </div>
 

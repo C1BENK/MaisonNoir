@@ -6,63 +6,63 @@ import { motion, AnimatePresence } from 'framer-motion'
 const roasts = [
   {
     id: 0,
-    name: 'Light',
+    name: 'Ringan',
     temp: '196°C',
     time: '8:30',
     color: '#c89860',
     bgColor: '#3d2817',
-    description: 'Bright, acidic, and aromatic. Roasted just past the first crack to preserve the bean\'s terroir. Floral and citrus notes dominate.',
-    notes: ['Floral', 'Citrus', 'Tea-like'],
+    description: 'Cerah, asam, dan aromatik. Disangrai baru melewati first crack untuk menjaga terroir biji. Catatan floral dan citrus mendominasi.',
+    notes: ['Floral', 'Citrus', 'Seperti Teh'],
     bestFor: 'Pour-Over',
-    caffeine: 'High',
+    caffeine: 'Tinggi',
   },
   {
     id: 1,
-    name: 'Medium-Light',
+    name: 'Ringan-Sedang',
     temp: '205°C',
     time: '9:45',
     color: '#a87038',
     bgColor: '#2a1810',
-    description: 'Balanced sweetness with caramelized sugars. Body deepens, acidity softens. The sweet spot for single-origin clarity.',
-    notes: ['Caramel', 'Stone Fruit', 'Honey'],
+    description: 'Keseimbangan manis dengan gula yang terkaramelisasi. Body menguat, keasaman melembut. Titik manis untuk kejernihan single-origin.',
+    notes: ['Karamel', 'Buah Batu', 'Madu'],
     bestFor: 'V60 · Aeropress',
-    caffeine: 'Medium-High',
+    caffeine: 'Sedang-Tinggi',
   },
   {
     id: 2,
-    name: 'Medium',
+    name: 'Sedang',
     temp: '215°C',
     time: '11:00',
     color: '#8b5a2b',
     bgColor: '#1f1108',
-    description: 'Classic balance. Chocolate and nutty flavors emerge, acidity fades into pleasant sweetness. Crowd-pleasing and versatile.',
-    notes: ['Chocolate', 'Nuts', 'Brown Sugar'],
+    description: 'Keseimbangan klasik. Rasa cokelat dan kacang muncul, keasaman memudar menjadi manis yang menyenangkan. Disukai banyak orang dan serbaguna.',
+    notes: ['Cokelat', 'Kacang', 'Gula Aren'],
     bestFor: 'Espresso · Drip',
-    caffeine: 'Medium',
+    caffeine: 'Sedang',
   },
   {
     id: 3,
-    name: 'Medium-Dark',
+    name: 'Sedang-Gelap',
     temp: '224°C',
     time: '12:30',
     color: '#6b3a1a',
     bgColor: '#150a04',
-    description: 'Oils begin to surface. Bittersweet chocolate, roasted nuts, and a hint of smoke. Full body, low acidity.',
-    notes: ['Dark Chocolate', 'Molasses', 'Cedar'],
+    description: 'Minyak mulai muncul ke permukaan. Cokelat pahit manis, kacang panggang, dan sedikit asap. Body penuh, keasaman rendah.',
+    notes: ['Cokelat Hitam', 'Molase', 'Cedar'],
     bestFor: 'Latte · Mocha',
-    caffeine: 'Medium-Low',
+    caffeine: 'Sedang-Rendah',
   },
   {
     id: 4,
-    name: 'Dark',
+    name: 'Gelap',
     temp: '232°C',
     time: '14:00',
     color: '#3d1f0a',
     bgColor: '#0a0402',
-    description: 'Second crack territory. Smoky, intense, with pronounced bitterness. The traditional European espresso profile.',
-    notes: ['Smoke', 'Charred', 'Bittersweet'],
+    description: 'Wilayah second crack. Asap, intens, dengan kepahitan yang jelas. Profil espresso tradisional Eropa.',
+    notes: ['Asap', 'Hangus', 'Pahit Manis'],
     bestFor: 'Espresso',
-    caffeine: 'Low',
+    caffeine: 'Rendah',
   },
 ]
 
@@ -91,15 +91,15 @@ export function RoastLevels() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="inline-block text-[10px] tracking-luxe text-[#d4a574] font-sans mb-5 px-3 py-1.5 border border-[#d4a574]/30 rounded-full">
-            THE SPECTRUM
+            SPEKTRUM
           </div>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-gradient leading-tight">
-            From First Crack
+            Dari First Crack
             <br />
-            <em className="text-gold-gradient not-italic font-light">to Second</em>
+            <em className="text-gold-gradient not-italic font-light">Hingga Second</em>
           </h2>
           <p className="mt-6 text-[#e8d5b7]/70 font-sans leading-relaxed">
-            Roast level transforms the bean. Slide through the spectrum to discover how heat unlocks different personalities.
+            Tingkat sangrai mengubah biji. Geser melalui spektrum untuk menemukan bagaimana panas membuka kepribadian berbeda.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export function RoastLevels() {
                   }}
                 />
                 <span
-                  className={`text-[10px] tracking-wide-2 font-sans transition-colors ${
+                  className={`text-[10px] tracking-wide-2 font-sans transition-colors text-center ${
                     i === active ? 'text-[#f4d4a3]' : 'text-[#e8d5b7]/50 group-hover:text-[#e8d5b7]/80'
                   }`}
                 >
@@ -218,7 +218,7 @@ export function RoastLevels() {
                     {roasts[active].name}
                   </h3>
                   <span className="text-[10px] tracking-luxe text-[#d4a574] font-sans">
-                    ROAST LEVEL 0{active + 1}
+                    SANGRAI LEVEL 0{active + 1}
                   </span>
                 </div>
 
@@ -229,10 +229,10 @@ export function RoastLevels() {
                 {/* Specs grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
                   {[
-                    { label: 'Temp', value: roasts[active].temp },
-                    { label: 'Time', value: roasts[active].time },
-                    { label: 'Best For', value: roasts[active].bestFor },
-                    { label: 'Caffeine', value: roasts[active].caffeine },
+                    { label: 'Suhu', value: roasts[active].temp },
+                    { label: 'Waktu', value: roasts[active].time },
+                    { label: 'Cocok Untuk', value: roasts[active].bestFor },
+                    { label: 'Kafein', value: roasts[active].caffeine },
                   ].map((spec) => (
                     <div key={spec.label} className="p-4 rounded-xl glass">
                       <div className="text-[9px] tracking-luxe text-[#e8d5b7]/40 mb-1.5 font-sans">
@@ -246,7 +246,7 @@ export function RoastLevels() {
                 {/* Notes */}
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[10px] tracking-luxe text-[#e8d5b7]/40 font-sans mr-2">
-                    NOTES:
+                    CATATAN:
                   </span>
                   {roasts[active].notes.map((n) => (
                     <span

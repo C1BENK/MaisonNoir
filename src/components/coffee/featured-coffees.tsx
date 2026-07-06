@@ -19,42 +19,42 @@ type Coffee = {
 const coffees: Coffee[] = [
   {
     name: 'Yirgacheffe',
-    origin: 'Ethiopia',
-    notes: ['Jasmine', 'Bergamot', 'Stone Fruit'],
-    roast: 'Light',
-    altitude: '2,200m',
-    process: 'Washed',
-    price: '$24',
+    origin: 'Etiopia',
+    notes: ['Melati', 'Bergamot', 'Buah Batu'],
+    roast: 'Sangrai Ringan',
+    altitude: '2.200m',
+    process: 'Bersih',
+    price: 'Rp 320rb',
     accent: '#f4d4a3',
   },
   {
     name: 'Geisha Vista',
     origin: 'Panama',
-    notes: ['Honeysuckle', 'Peach', 'Lychee'],
-    roast: 'Light-Med',
-    altitude: '1,800m',
-    process: 'Natural',
-    price: '$48',
+    notes: ['Madu', 'Persik', 'Leci'],
+    roast: 'Ringan-Sedang',
+    altitude: '1.800m',
+    process: 'Alami',
+    price: 'Rp 640rb',
     accent: '#e8a878',
   },
   {
     name: 'Antigua Volcán',
     origin: 'Guatemala',
-    notes: ['Cocoa', 'Brown Sugar', 'Orange Zest'],
-    roast: 'Medium',
-    altitude: '1,600m',
-    process: 'Washed',
-    price: '$22',
+    notes: ['Kakao', 'Gula Aren', 'Kulit Jeruk'],
+    roast: 'Sedang',
+    altitude: '1.600m',
+    process: 'Bersih',
+    price: 'Rp 290rb',
     accent: '#c89860',
   },
   {
     name: 'Sumatra Mandheling',
     origin: 'Indonesia',
-    notes: ['Cedar', 'Dark Chocolate', 'Tobacco'],
-    roast: 'Dark',
-    altitude: '1,400m',
-    process: 'Wet-Hulled',
-    price: '$26',
+    notes: ['Cedar', 'Cokelat Hitam', 'Tembakau'],
+    roast: 'Gelap',
+    altitude: '1.400m',
+    process: 'Basah-Separuh',
+    price: 'Rp 340rb',
     accent: '#8b6f47',
   },
 ]
@@ -82,7 +82,7 @@ export function FeaturedCoffees() {
               transition={{ duration: 0.8 }}
               className="inline-block text-[10px] tracking-luxe text-[#d4a574] font-sans mb-5 px-3 py-1.5 border border-[#d4a574]/30 rounded-full"
             >
-              THE COLLECTION · 2026
+              KOLEKSI · 2026
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
@@ -90,9 +90,9 @@ export function FeaturedCoffees() {
               transition={{ duration: 1, delay: 0.1 }}
               className="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-gradient leading-tight"
             >
-              Curated Single-Origin
+              Single-Origin Pilihan,
               <br />
-              <em className="text-gold-gradient not-italic font-light">Coffees</em>
+              <em className="text-gold-gradient not-italic font-light">Dikurasi Satu per Satu</em>
             </motion.h2>
           </div>
           <motion.p
@@ -101,7 +101,7 @@ export function FeaturedCoffees() {
             transition={{ duration: 0.9, delay: 0.3 }}
             className="text-[#e8d5b7]/70 max-w-sm font-sans leading-relaxed"
           >
-            Each lot is cupped, scored, and selected by our Q-graders. Roasted to order within 48 hours of shipping—never sitting on shelves.
+            Setiap lot dicupping, dinilai, dan dipilih oleh Q-grader kami. Disangrai sesuai pesanan dalam 48 jam sebelum dikirim—tidak pernah mengendap di rak.
           </motion.p>
         </div>
 
@@ -123,7 +123,7 @@ export function FeaturedCoffees() {
             href="#menu"
             className="inline-flex items-center gap-2 text-sm tracking-wide-2 text-[#d4a574] hover:text-[#f4d4a3] transition-colors font-sans group"
           >
-            VIEW FULL MENU
+            LIHAT MENU LENGKAP
             <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </a>
         </motion.div>
@@ -147,6 +147,18 @@ function TiltCard({ coffee, index }: { coffee: Coffee; index: number }) {
     )
   }
 
+  const handleTouch = (e: React.TouchEvent) => {
+    if (!ref.current || e.touches.length === 0) return
+    const rect = ref.current.getBoundingClientRect()
+    const touch = e.touches[0]
+    const x = (touch.clientX - rect.left) / rect.width - 0.5
+    const y = (touch.clientY - rect.top) / rect.height - 0.5
+    setTransform(
+      `perspective(1200px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(0)`
+    )
+    setHovered(true)
+  }
+
   const reset = () => {
     setTransform('perspective(1200px) rotateY(0deg) rotateX(0deg) translateZ(0)')
     setHovered(false)
@@ -165,6 +177,9 @@ function TiltCard({ coffee, index }: { coffee: Coffee; index: number }) {
         onMouseMove={handleMouse}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={reset}
+        onTouchStart={handleTouch}
+        onTouchMove={handleTouch}
+        onTouchEnd={reset}
         style={{ transform, transition: hovered ? 'transform 0.1s ease-out' : 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)' }}
         className="preserve-3d relative rounded-3xl overflow-hidden glass-strong gold-glow-hover h-full"
       >
@@ -227,11 +242,11 @@ function TiltCard({ coffee, index }: { coffee: Coffee; index: number }) {
           {/* Spec */}
           <div className="grid grid-cols-2 gap-2 mb-5 text-[10px] tracking-wide-2 text-[#e8d5b7]/60 font-sans">
             <div>
-              <div className="text-[#e8d5b7]/40 mb-0.5">ALTITUDE</div>
+              <div className="text-[#e8d5b7]/40 mb-0.5">KETINGGIAN</div>
               <div className="text-[#f5ebe0]">{coffee.altitude}</div>
             </div>
             <div>
-              <div className="text-[#e8d5b7]/40 mb-0.5">PROCESS</div>
+              <div className="text-[#e8d5b7]/40 mb-0.5">PROSES</div>
               <div className="text-[#f5ebe0]">{coffee.process}</div>
             </div>
           </div>
@@ -239,7 +254,7 @@ function TiltCard({ coffee, index }: { coffee: Coffee; index: number }) {
           {/* Footer */}
           <div className="mt-auto flex items-center justify-between pt-4 border-t border-[#d4a574]/10" style={{ transform: 'translateZ(25px)' }}>
             <div>
-              <div className="text-[10px] tracking-wide-2 text-[#e8d5b7]/40 font-sans">250g · WHOLE BEAN</div>
+              <div className="text-[10px] tracking-wide-2 text-[#e8d5b7]/40 font-sans">250G · BIJI UTUH</div>
               <div className="font-serif text-xl text-gold-gradient">{coffee.price}</div>
             </div>
             <button className="w-10 h-10 rounded-full bg-gradient-to-r from-[#f4d4a3] to-[#d4a574] flex items-center justify-center text-[#14090a] hover:scale-110 transition-transform">

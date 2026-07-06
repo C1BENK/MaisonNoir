@@ -7,61 +7,61 @@ import { Thermometer, Droplets, Clock, Flame } from 'lucide-react'
 const steps = [
   {
     id: 0,
-    name: 'The Grind',
-    duration: '30 sec',
+    name: 'Penggilingan',
+    duration: '30 dtk',
     icon: Flame,
-    title: 'Burr-ground to precision',
+    title: 'Giling presisi dengan burr',
     description:
-      'We use flat-burr grinders calibrated to each brewing method. A consistent particle size means even extraction—no bitter fines, no under-extracted boulders. The aroma released in the first 30 seconds contains 60% of the coffee\'s volatile aromatics.',
+      'Kami menggunakan penggiling burr datar yang dikalibrasi untuk setiap metode seduh. Ukuran partikel yang konsisten berarti ekstraksi merata—tidak ada serbuk halus yang pahit, tidak ada partikel kasar yang kurang terekstrak. Aroma yang terlepas dalam 30 detik pertama mengandung 60% senyawa aromatik volatil kopi.',
     specs: [
-      { label: 'Grind Size', value: 'Medium-Fine' },
-      { label: 'Dose', value: '18g / 250ml' },
-      { label: ' Burr Temp', value: '22°C' },
+      { label: 'Ukuran Giling', value: 'Sedang-Halus' },
+      { label: 'Dosis', value: '18g / 250ml' },
+      { label: 'Suhu Burr', value: '22°C' },
     ],
     color: '#d4a574',
   },
   {
     id: 1,
-    name: 'The Bloom',
-    duration: '45 sec',
+    name: 'Mekar',
+    duration: '45 dtk',
     icon: Droplets,
-    title: 'Awakening the grounds',
+    title: 'Membangunkan ampas kopi',
     description:
-      'Pour just enough 94°C water to saturate the bed—twice the weight of the grounds. CO₂ escapes, the bed rises, and the cellular structure opens. Skipping the bloom chokes extraction and produces sour, hollow cups.',
+      'Tuangkan air 94°C secukupnya untuk membasahi bed kopi—dua kali berat biji. CO₂ keluar, bed naik, dan struktur sel terbuka. Melewatkan tahap mekar akan membuat ekstraksi tercekik dan menghasilkan cangkir yang asam serta kosong.',
     specs: [
-      { label: 'Water Temp', value: '94°C' },
-      { label: 'Bloom Ratio', value: '2:1' },
-      { label: 'Duration', value: '45 sec' },
+      { label: 'Suhu Air', value: '94°C' },
+      { label: 'Rasio Mekar', value: '2:1' },
+      { label: 'Durasi', value: '45 dtk' },
     ],
     color: '#e8a878',
   },
   {
     id: 2,
-    name: 'The Pour',
+    name: 'Tuangan',
     duration: '2:30',
     icon: Clock,
-    title: 'Slow, concentric, intentional',
+    title: 'Lambat, melingkar, penuh niat',
     description:
-      'Three pulse pours in concentric circles, maintaining a steady water level. Total contact time controls extraction—too fast and you get acidity, too slow and bitterness dominates. We aim for 1:17 brew ratio, finishing at 22% extraction yield.',
+      'Tiga tuangan berpulsa dalam lingkaran konsentris, menjaga ketinggian air yang stabil. Total waktu kontak mengontrol ekstraksi—terlalu cepat menghasilkan keasaman, terlalu lambat mendominasi rasa pahit. Kami menargetkan rasio seduh 1:17, selesai pada ekstraksi 22%.',
     specs: [
-      { label: 'Total Ratio', value: '1:17' },
-      { label: 'Pour Count', value: '3 pulses' },
-      { label: 'Extraction', value: '22%' },
+      { label: 'Rasio Total', value: '1:17' },
+      { label: 'Jumlah Tuang', value: '3 pulsa' },
+      { label: 'Ekstraksi', value: '22%' },
     ],
     color: '#c89860',
   },
   {
     id: 3,
-    name: 'The Serve',
+    name: 'Penyajian',
     duration: '—',
     icon: Thermometer,
-    title: 'Cup warmed, palate primed',
+    title: 'Cangkir hangat, langit siap',
     description:
-      'Coffee loses 8°C in the first 30 seconds after brewing. Pre-warmed ceramic cups maintain the optimal 70°C serving temperature—hot enough to volatilize aromatics, cool enough to taste. Let it rest 60 seconds before the first sip.',
+      'Kopi kehilangan 8°C dalam 30 detik pertama setelah diseduh. Cangkir keramik yang sudah dipanaskan mempertahankan suhu sajian optimal 70°C—cukup panas untuk menguapkan aromatik, cukup dingin untuk dirasakan. Diamkan 60 detik sebelum teguk pertama.',
     specs: [
-      { label: 'Serve Temp', value: '70°C' },
-      { label: 'Cup', value: 'Pre-warmed' },
-      { label: 'Rest', value: '60 sec' },
+      { label: 'Suhu Saji', value: '70°C' },
+      { label: 'Cangkir', value: 'Hangat' },
+      { label: 'Diamkan', value: '60 dtk' },
     ],
     color: '#8b6f47',
   },
@@ -81,15 +81,15 @@ export function BrewProcess() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="inline-block text-[10px] tracking-luxe text-[#d4a574] font-sans mb-5 px-3 py-1.5 border border-[#d4a574]/30 rounded-full">
-            THE METHOD
+            METODE KAMI
           </div>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream-gradient leading-tight">
-            Four Steps to
+            Empat Langkah Menuju
             <br />
-            <em className="text-gold-gradient not-italic font-light">Transcendence</em>
+            <em className="text-gold-gradient not-italic font-light">Kesempurnaan</em>
           </h2>
           <p className="mt-6 text-[#e8d5b7]/70 font-sans leading-relaxed">
-            The difference between good coffee and extraordinary coffee is measured in seconds and degrees. Master our method.
+            Perbedaan antara kopi yang baik dan kopi yang luar biasa diukur dalam detik dan derajat. Kuasai metode kami.
           </p>
         </div>
 

@@ -20,15 +20,83 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   useEffect(() => {
-    const onMove = (e: MouseEvent) => {
+    // Detect touch device
+    const isTouchDevice =
+      typeof window !== 'undefined' &&
+      ('ontouchstart' in window || navigator.maxTouchPoints > 0)
+
+    // Mouse move handler (desktop)
+    const onMouseMove = (e: MouseEvent) => {
       const w = window.innerWidth
       const h = window.innerHeight
       const x = (e.clientX - w / 2) / (w / 2)
       const y = (e.clientY - h / 2) / (h / 2)
       setMouse({ x, y })
     }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
+
+    // Touch move handler (mobile / Android)
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 0) return
+      const touch = e.touches[0]
+      const w = window.innerWidth
+      const h = window.innerHeight
+      const x = (touch.clientX - w / 2) / (w / 2)
+      const y = (touch.clientY - h / 2) / (h / 2)
+      // Clamp values
+      setMouse({
+        x: Math.max(-1, Math.min(1, x)),
+        y: Math.max(-1, Math.min(1, y)),
+      })
+    }
+
+    // Touch end → smooth return to center
+    const onTouchEnd = () => {
+      setMouse({ x: 0, y: 0 })
+    }
+
+    // Device orientation handler (gyroscope on mobile)
+    const onDeviceOrientation = (e: DeviceOrientationEvent) => {
+      // gamma: left-right tilt (-90 to 90)
+      // beta: front-back tilt (-180 to 180)
+      if (e.gamma == null || e.beta == null) return
+      const x = Math.max(-1, Math.min(1, e.gamma / 45))
+      const y = Math.max(-1, Math.min(1, (e.beta - 30) / 45))
+      setMouse({ x, y })
+    }
+
+    if (isTouchDevice) {
+      window.addEventListener('touchmove', onTouchMove, { passive: true })
+      window.addEventListener('touchend', onTouchEnd, { passive: true })
+      // Try to enable gyroscope (iOS 13+ requires permission; Android Chrome usually doesn't)
+      const tryGyro = async () => {
+        try {
+          const DONT = e as unknown as { DeviceOrientationEvent?: { requestPermission?: () => Promise<string> } }
+          const DOE = DONT.DeviceOrientationEvent
+          if (DOE && typeof DOE.requestPermission === 'function') {
+            // iOS path - requires user gesture; will request on first touch
+          } else {
+            window.addEventListener('deviceorientation', onDeviceOrientation, true)
+          }
+        } catch {
+          /* ignore */
+        }
+      }
+      tryGyro()
+    } else {
+      window.addEventListener('mousemove', onMouseMove)
+    }
+
+    // Always listen for orientation as a fallback (Android Chrome fires without permission)
+    if (typeof window !== 'undefined' && 'DeviceOrientationEvent' in window) {
+      window.addEventListener('deviceorientation', onDeviceOrientation, true)
+    }
+
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('deviceorientation', onDeviceOrientation, true)
+    }
   }, [])
 
   return (
@@ -79,7 +147,7 @@ export function Hero() {
                 ))}
               </div>
               <span className="text-[10px] tracking-luxe text-[#e8d5b7]/80 font-sans">
-                RATED 5.0 · 2,847 REVIEWS
+                RATING 5.0 · 2.847 ULASAN
               </span>
             </motion.div>
 
@@ -90,11 +158,9 @@ export function Hero() {
               transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] font-medium text-cream-gradient"
             >
-              The Ritual
+              Ritual Kopi
               <br />
-              of <em className="text-gold-gradient not-italic font-light">Perfect</em>
-              <br />
-              Coffee.
+              yang <em className="text-gold-gradient not-italic font-light">Sempurna</em>.
             </motion.h1>
 
             {/* Sub */}
@@ -104,7 +170,7 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.3 }}
               className="mt-8 text-base sm:text-lg text-[#e8d5b7]/70 max-w-md mx-auto lg:mx-0 leading-relaxed font-sans"
             >
-              Single-origin beans, slow-roasted in micro-batches under the watchful eye of master roasters. Sourced from family farms across the equatorial belt.
+              Biji single-origin, disangrai perlahan dalam batch kecil di bawah pengawasan master roaster. Berasal langsung dari kebun keluarga di sabuk khatulistiwa.
             </motion.p>
 
             {/* CTAs */}
@@ -118,13 +184,13 @@ export function Hero() {
                 href="#coffees"
                 className="group relative px-8 py-4 rounded-full bg-gradient-to-r from-[#f4d4a3] to-[#d4a574] text-[#14090a] text-sm tracking-wide-2 font-medium font-sans btn-premium overflow-hidden"
               >
-                <span className="relative z-10">EXPLORE COFFEES</span>
+                <span className="relative z-10">JELAJAHI KOPI</span>
               </a>
               <a
                 href="#story"
                 className="px-8 py-4 rounded-full border border-[#d4a574]/30 text-[#f5ebe0] text-sm tracking-wide-2 hover:border-[#d4a574]/70 hover:bg-[#d4a574]/5 transition-all font-sans"
               >
-                OUR STORY
+                CERITA KAMI
               </a>
             </motion.div>
 
@@ -136,9 +202,9 @@ export function Hero() {
               className="mt-14 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0"
             >
               {[
-                { value: '12', label: 'Origins' },
-                { value: '48h', label: 'Fresh Roast' },
-                { value: '∞', label: 'Loved Daily' },
+                { value: '12', label: 'Asal' },
+                { value: '48j', label: 'Sangrai Segar' },
+                { value: '∞', label: 'Dicinta Tiap Hari' },
               ].map((s) => (
                 <div key={s.label} className="text-center lg:text-left">
                   <div className="font-serif text-3xl text-gold-gradient font-medium">{s.value}</div>
@@ -209,6 +275,11 @@ export function Hero() {
                 />
               </svg>
             </motion.div>
+
+            {/* Mobile hint */}
+            <div className="lg:hidden absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] tracking-luxe text-[#d4a574]/60 font-sans whitespace-nowrap">
+              GERAKKAN JARI ATAU MIRINGKAN HP
+            </div>
           </motion.div>
         </div>
 
@@ -220,7 +291,7 @@ export function Hero() {
           style={{ opacity }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-[10px] tracking-luxe text-[#e8d5b7]/50 font-sans">SCROLL</span>
+          <span className="text-[10px] tracking-luxe text-[#e8d5b7]/50 font-sans">GULIR</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.8, repeat: Infinity }}
