@@ -275,11 +275,6 @@ export function Hero() {
                 />
               </svg>
             </motion.div>
-
-            {/* Mobile hint */}
-            <div className="lg:hidden absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] tracking-luxe text-[#d4a574]/60 font-sans whitespace-nowrap">
-              GERAKKAN JARI ATAU MIRINGKAN HP
-            </div>
           </motion.div>
         </div>
 
